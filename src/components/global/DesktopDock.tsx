@@ -3,6 +3,7 @@ import { BsGithub, BsSpotify, BsFilePdf, BsStickyFill, BsLinkedin, BsCalendar } 
 import { IoIosCall, IoIosMail } from 'react-icons/io';
 import { FaLink, FaEnvelope, FaHandshake } from 'react-icons/fa';
 import ResumeViewer from './ResumeViewer';
+import ProfileAvatar from './ProfileAvatar';
 import SpotifyPlayer from './SpotifyPlayer';
 import ApplicationForm from './ApplicationForm';
 import { userConfig } from '../../config/userConfig';
@@ -136,15 +137,14 @@ const DesktopDock = ({ onTerminalClick, onNotesClick, onGitHubClick, activeApps 
             <button
               onClick={() => window.open('https://blog.reecehall.com', '_blank')}
               onMouseEnter={() => setHoveredIcon('profile')}
+              onFocus={() => setHoveredIcon('profile')}
+              onBlur={() => setHoveredIcon(null)}
+              aria-label="Open my blog"
               onMouseLeave={() => setHoveredIcon(null)}
               className="relative group"
             >
               <div className="w-12 h-12 bg-gradient-to-t from-black to-black/60 rounded-xl flex items-center justify-center shadow-lg transition-all duration-300 ease-out hover:scale-110 active:scale-95 overflow-hidden">
-                <img 
-                  src={userConfig.profilePicture}
-                  alt="Profile" 
-                  className="w-full h-full object-cover"
-                />
+                <ProfileAvatar animate={hoveredIcon === 'profile'} className="h-full w-full" />
               </div>
               {hoveredIcon === 'profile' && <Tooltip text='My Blog' />}
             </button>

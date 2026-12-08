@@ -17,6 +17,7 @@ import {
 import { VscVscode } from 'react-icons/vsc';
 import { userConfig } from '../../config/userConfig';
 import HelpModal from './HelpModal';
+import ProfileAvatar from './ProfileAvatar';
 
 type MenuItem = {
   label: string;
@@ -228,12 +229,8 @@ export default function MacToolbar({
               {userConfig.name}
             </span>
             {showSignature && (
-              <div className="absolute top-full left-0 mt-1 bg-white/98 backdrop-blur-sm rounded-lg p-4 shadow-xl z-[100]">
-                  <img 
-                    src="/src/assets/images/me.svg" 
-                    alt="Signature" 
-                    className="w-[100px] h-[100px]"
-                  />
+              <div className="absolute top-full left-0 mt-1 bg-[#10130f] backdrop-blur-sm rounded-lg p-4 shadow-xl z-[100]">
+                  <ProfileAvatar animate className="h-[100px] w-[100px] rounded-xl" />
               </div>
             )}
           </div>
